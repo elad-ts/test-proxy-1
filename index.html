@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #f0f0f0;
+    }
+
+    .counter {
+      text-align: center;
+      background: white;
+      padding: 40px 60px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .count {
+      font-size: 72px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    button {
+      font-size: 24px;
+      padding: 10px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #4f46e5;
+      color: white;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    .reset {
+      background: #6b7280;
+    }
+
+    .reset:hover {
+      background: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="counter">
+    <h1>Counter</h1>
+    <div class="count" id="count">0</div>
+    <div class="buttons">
+      <button onclick="update(-1)">−</button>
+      <button class="reset" onclick="reset()">Reset</button>
+      <button onclick="update(1)">+</button>
+    </div>
+  </div>
+
+  <script>
+    let count = 0;
+    const display = document.getElementById('count');
+
+    function update(n) {
+      count = Math.max(0, count + n);
+      display.textContent = count;
+    }
+
+    function reset() {
+      count = 0;
+      display.textContent = count;
+    }
+  </script>
+</body>
+</html>
