@@ -19,5 +19,6 @@ jobs:
         run: |
           echo "$SSH_KEY" > key.pem
           chmod 400 key.pem
-          scp -o StrictHostKeyChecking=no -i key.pem index.html $USER@$HOST:/usr/share/nginx/html/index.html
+          scp -o StrictHostKeyChecking=no -i key.pem index.html $USER@$HOST:/tmp/index.html
+          ssh -o StrictHostKeyChecking=no -i key.pem $USER@$HOST "sudo cp /tmp/index.html /usr/share/nginx/html/index.html"
           rm key.pem
